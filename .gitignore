@@ -1,0 +1,8 @@
+/target
+*.pdb
+*.dSYM
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
