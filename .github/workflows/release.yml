@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -C target-feature=+crt-static
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build
+        run: cargo build --release --locked
+
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path dist | Out-Null
+          Copy-Item target\release\x-lite.exe dist\x-lite.exe
+          Compress-Archive -Path dist\x-lite.exe -DestinationPath "x-lite-${{ github.ref_name }}-windows-x64.zip"
+          (Get-FileHash dist\x-lite.exe -Algorithm SHA256).Hash | Set-Content dist\x-lite.exe.sha256
+
+      - name: Publish
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/x-lite.exe
+            dist/x-lite.exe.sha256
+            x-lite-${{ github.ref_name }}-windows-x64.zip
+          generate_release_notes: true
