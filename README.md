@@ -1,4 +1,8 @@
-# X-Lite
+<p align="center">
+  <img src="assets/icon_256.png" width="112" alt="X-Lite icon">
+</p>
+
+<h1 align="center">X-Lite</h1>
 
 A native SQLite database browser and editor written in Rust and built with egui.
 X-Lite is a single desktop executable for Windows: no Electron, no web view, no
