@@ -22,35 +22,9 @@ The interface is in Turkish.
 
 Database operations run on a dedicated background worker thread so the egui interface remains responsive during heavy queries or schema rebuilds.
 
-```mermaid
-flowchart LR
-    subgraph UI["UI Thread (egui / eframe)"]
-        Sidebar["Sidebar<br/>tables · views · indexes · triggers"]
-        Grid["Data Grid<br/>virtualized · paging · filters"]
-        Struct["Structure View<br/>columns · keys · rebuild"]
-        Console["SQL Console<br/>multi-stmt · EXPLAIN · cancel"]
-    end
-
-    subgraph Worker["Background Worker (worker.rs)"]
-        Queue["Command Channel<br/>& Query Cancellation"]
-    end
-
-    subgraph DB["SQLite Layer (src/db/*)"]
-        Catalog["catalog.rs & schema.rs"]
-        Query["query.rs & sql.rs"]
-        Edit["edit.rs (stale-row guards)"]
-        SQLite[("rusqlite<br/>(bundled SQLite)")]
-    end
-
-    UI -- "Commands" --> Queue
-    Queue -- "Results" --> UI
-    Queue --> Catalog
-    Queue --> Query
-    Queue --> Edit
-    Catalog --> SQLite
-    Query --> SQLite
-    Edit --> SQLite
-```
+<p align="center">
+  <img src="assets/architecture.svg" alt="X-Lite Architecture Diagram" width="100%">
+</p>
 
 ## Features
 
